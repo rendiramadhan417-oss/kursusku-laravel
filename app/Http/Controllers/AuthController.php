@@ -26,13 +26,34 @@ class AuthController extends Controller
 
         $remember = $request->boolean('remember');
 
+        // Memeriksa username dan password
         if (Auth::attempt($credentials, $remember)) {
+
+            // Memperbarui session setelah login
             $request->session()->regenerate();
 
-            return redirect()->intended(route('profile'))
-                ->with('success', 'Login berhasil. Selamat datang!');
+            // Mengambil data akun yang login
+            $user = Auth::user();
+
+            // Admin dan Operator masuk ke Dashboard
+            if (in_array($user->role, ['admin', 'operator'], true)) {
+                return redirect()->intended(route('dashboard'))
+                    ->with('success', 'Login berhasil. Selamat datang di Dashboard KursusKu!');
+            }
+
+            // Jika role tidak sesuai, logout kembali
+            Auth::logout();
+
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors([
+                    'username' => 'Akun tidak memiliki hak akses.',
+                ]);
         }
 
+        // Jika username atau password salah
         return back()
             ->withErrors([
                 'username' => 'Username atau password salah.',

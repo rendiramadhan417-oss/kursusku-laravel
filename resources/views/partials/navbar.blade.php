@@ -1,22 +1,23 @@
 <nav class="navbar navbar-dark kursusku-navbar">
     <div class="container kursusku-nav-container">
 
-        <!-- LOGO DAN NAMA KURSUSKU -->
-        <a class="kursusku-brand" href="{{ route('home') }}">
-            <img
-                src="{{ asset('images/kursusku-logo.png') }}"
-                alt="Logo KursusKu"
-            >
+        <!-- LOGO -->
+        <a class="kursusku-brand"
+           href="{{ auth()->check() ? route('dashboard') : route('home') }}">
+
+            <img src="{{ asset('images/kursusku-logo.png') }}"
+                 alt="Logo KursusKu">
 
             <span>
                 Kursus<span class="brand-blue">Ku</span>
             </span>
         </a>
 
-        <!-- MENU NAVBAR -->
+        <!-- MENU -->
         <div class="kursusku-menu">
 
-            <a href="{{ route('home') }}" class="kursusku-link">
+            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}"
+               class="kursusku-link">
                 Beranda
             </a>
 
@@ -27,7 +28,8 @@
                 </a>
 
                 @if(Route::has('participants.index'))
-                    <a href="{{ route('participants.index') }}" class="kursusku-link">
+                    <a href="{{ route('participants.index') }}"
+                       class="kursusku-link">
                         Participant
                     </a>
                 @endif
@@ -36,11 +38,13 @@
                     Enrollment
                 </a>
 
-                <a href="{{ route('profile') }}" class="kursusku-link">
+                <a href="{{ route('profile.index') }}" class="kursusku-link">
                     Profil Saya
                 </a>
 
-                <form action="{{ route('logout') }}" method="POST" class="kursusku-logout-form">
+                <form action="{{ route('logout') }}"
+                      method="POST"
+                      class="kursusku-logout-form">
                     @csrf
 
                     <button type="submit" class="kursusku-btn">
@@ -50,6 +54,11 @@
 
             @else
 
+                <a href="{{ route('public-registration.create') }}"
+                   class="kursusku-link">
+                    Daftar Kursus
+                </a>
+
                 <a href="{{ route('login') }}" class="kursusku-btn">
                     Login
                 </a>
@@ -57,12 +66,10 @@
             @endauth
 
         </div>
-
     </div>
 </nav>
 
 <style>
-    /* NAVBAR UTAMA */
     .kursusku-navbar {
         width: 100%;
         min-height: 82px;
@@ -76,7 +83,6 @@
         max-width: 1250px;
         margin: 0 auto;
         padding: 0 20px;
-
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
@@ -93,7 +99,6 @@
         align-items: center;
         gap: 10px;
         flex-shrink: 0;
-
         color: #ffffff !important;
         text-decoration: none !important;
         font-size: 23px;
@@ -142,10 +147,8 @@
         border: none;
         border-radius: 7px;
         padding: 10px 20px;
-
         color: #ffffff !important;
         background: linear-gradient(90deg, #673ab7, #2962ff);
-
         font-size: 13px;
         font-weight: 600;
         text-decoration: none !important;
@@ -163,7 +166,7 @@
         padding: 0;
     }
 
-    /* RESPONSIVE HP */
+    /* RESPONSIVE */
     @media (max-width: 850px) {
         .kursusku-nav-container {
             flex-wrap: wrap !important;

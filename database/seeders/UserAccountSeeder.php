@@ -10,6 +10,7 @@ class UserAccountSeeder extends Seeder
 {
     public function run(): void
     {
+        // AKUN ADMIN
         User::updateOrCreate(
             ['username' => 'admin'],
             [
@@ -20,13 +21,14 @@ class UserAccountSeeder extends Seeder
             ]
         );
 
+        // AKUN OPERATOR
         User::updateOrCreate(
-            ['username' => 'user'],
+            ['username' => 'operator'],
             [
-                'name' => 'Pengguna KursusKu',
-                'email' => 'user@kursusku.test',
-                'password' => Hash::make('User12345'),
-                'role' => 'user',
+                'name' => 'Operator KursusKu',
+                'email' => 'operator@kursusku.test',
+                'password' => Hash::make('Operator12345'),
+                'role' => 'operator',
             ]
         );
     }

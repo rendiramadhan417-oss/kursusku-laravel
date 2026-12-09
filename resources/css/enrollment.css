@@ -1,0 +1,317 @@
+/* =====================================
+   KURSUSKU - ENROLLMENT PAGE
+===================================== */
+
+.enrollment-list-page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.enrollment-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.enrollment-list-heading h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.enrollment-list-heading p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.enrollment-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s ease;
+    box-shadow: 0 5px 12px rgba(99, 102, 241, .2);
+}
+
+.enrollment-add-btn:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(99, 102, 241, .3);
+}
+
+/* CARD */
+
+.enrollment-filter-card,
+.enrollment-stat-card,
+.enrollment-table-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+}
+
+/* FILTER */
+
+.enrollment-filter-card {
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.enrollment-filter-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.enrollment-filter-card .form-control,
+.enrollment-filter-card .form-select {
+    min-height: 45px;
+    border-radius: 9px;
+    border: 1px solid #dbe1ea;
+    font-size: 14px;
+    background-color: #fff;
+}
+
+.enrollment-filter-card .form-control:focus,
+.enrollment-filter-card .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .12);
+}
+
+/* BUTTON FILTER */
+
+.enrollment-search-btn {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.enrollment-search-btn:hover {
+    background: #4338ca;
+    color: #fff;
+}
+
+.enrollment-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.enrollment-reset-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* STATISTIK */
+
+.enrollment-stat-card {
+    padding: 21px;
+    margin-bottom: 22px;
+}
+
+.enrollment-stat-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.enrollment-stat-number {
+    color: #4338ca;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+/* TABEL */
+
+.enrollment-table-card {
+    overflow: hidden;
+}
+
+.enrollment-table-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.enrollment-table-header h4 {
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 5px;
+    color: #111827;
+}
+
+.enrollment-table-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.enrollment-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    min-width: 650px;
+}
+
+.enrollment-table thead th {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 15px 18px;
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.enrollment-table tbody td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.enrollment-table tbody tr {
+    transition: background .2s ease;
+}
+
+.enrollment-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.enrollment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* NOMOR */
+
+.enrollment-number {
+    width: 38px;
+    height: 35px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* NAMA PESERTA DAN KURSUS */
+
+.enrollment-person-name {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.enrollment-course-name {
+    font-weight: 650;
+    color: #4338ca;
+}
+
+.enrollment-date {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+/* STATUS */
+
+.enrollment-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+/* DATA KOSONG */
+
+.enrollment-empty {
+    padding: 45px 20px !important;
+    text-align: center;
+    color: #94a3b8 !important;
+}
+
+.enrollment-empty-icon {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+.enrollment-table-footer {
+    padding: 15px 22px;
+    background: #fafbff;
+    border-top: 1px solid #edf0f5;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .enrollment-list-page {
+        padding: 0 14px;
+    }
+
+    .enrollment-filter-card {
+        padding: 17px;
+    }
+
+    .enrollment-list-heading h2 {
+        font-size: 23px;
+    }
+
+    .enrollment-table-header {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .enrollment-list-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .enrollment-add-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
